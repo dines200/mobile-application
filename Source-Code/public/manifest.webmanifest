@@ -1,0 +1,9 @@
+{
+  "name": "Aidquiz — First Aid & Emergency Readiness",
+  "short_name": "Aidquiz",
+  "description": "Offline-first first aid guidance, campus emergency preparedness, and interactive safety quizzes for school and college learners.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#c62828"
+}

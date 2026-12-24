@@ -2,9 +2,10 @@
 
 ## 1. Goal & Outcome
 - **App Name:** Aidquiz
+- **Target Audience:** School and college learners (students, campus clubs, hostel residents, and student volunteers)
 - **Stack:** React + TypeScript + Vite (mobile-first responsive web app / offline-first PWA)
-- **Statement:** During emergencies, people may lack quick access to organized information about first aid. Aidquiz brings relevant preparedness guidance, safety actions, and response information into an easy-to-use app with interactive quizzes.
-- **Outcome:** Opening Aidquiz presents an immediate Emergency Quick-Action Hub, searchable step-by-step First Aid Guides, interactive First Aid Quizzes with instant explanations and score tracking, and a Personal Preparedness Kit & Emergency Contacts manager—all working offline via bundled data and `localStorage`, with Material 3-inspired Light and Dark themes.
+- **Statement:** During campus, classroom, lab, or sports emergencies, school and college learners often lack quick access to organized first-aid guidance and practical readiness training. Aidquiz brings campus-relevant preparedness guidance, safety actions, and response information into an easy-to-use app with interactive quizzes that teach why first aid matters.
+- **Outcome:** Opening Aidquiz presents an immediate Student Emergency Quick-Action Hub, searchable step-by-step First Aid Guides (covering sports injuries, lab burns, fainting, choking, bleeding, and heat exhaustion), interactive First Aid Quizzes with instant explanations and learner progress tracking, and a Dorm/Backpack Preparedness Kit & Campus Emergency Contacts manager—all working offline via bundled data and `localStorage`, with Material 3-inspired Light and Dark themes.
 
 ---
 
