@@ -1,0 +1,3 @@
+[submodule "Common-Template"]
+	path = Common-Template
+	url = https://github.com/SOCS-Elite-WR-2027/Common-Template.git
