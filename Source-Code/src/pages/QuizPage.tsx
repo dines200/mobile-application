@@ -24,6 +24,7 @@ export const QuizPage: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [score, setScore] = useState(0);
+  const [answers, setAnswers] = useState<{ question: QuizQuestion; selectedIndex: number }[]>([]);
 
   const availableQuestions = useMemo(() => {
     if (selectedCategory === 'All') return QUIZ_QUESTIONS;
@@ -36,13 +37,16 @@ export const QuizPage: React.FC = () => {
     setCurrentIndex(0);
     setSelectedOption(null);
     setScore(0);
+    setAnswers([]);
     setStage('active');
   };
 
   const handleSelectOption = (optionIndex: number) => {
     if (selectedOption !== null) return;
     setSelectedOption(optionIndex);
-    if (optionIndex === questions[currentIndex].correctIndex) {
+    const currentQ = questions[currentIndex];
+    setAnswers((prev) => [...prev, { question: currentQ, selectedIndex: optionIndex }]);
+    if (optionIndex === currentQ.correctIndex) {
       setScore((prev) => prev + 1);
     }
   };
@@ -98,6 +102,14 @@ export const QuizPage: React.FC = () => {
 
         {selectedOption !== null && (
           <div className="card">
+            <div
+              className={`callout-box ${selectedOption === current.correctIndex ? 'callout-do' : 'callout-dont'}`}
+              style={{ marginBottom: 10, fontWeight: 700 }}
+            >
+              {selectedOption === current.correctIndex
+                ? 'Correct! Great emergency decision.'
+                : `Incorrect — Correct answer: "${current.options[current.correctIndex]}"`}
+            </div>
             <div className="callout-box callout-info" style={{ marginBottom: 12 }}>
               <strong>Explanation: </strong>
               {current.explanation}
@@ -145,13 +157,36 @@ export const QuizPage: React.FC = () => {
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div style={{ display: 'flex', gap: 10, marginBottom: 16 }}>
           <button type="button" className="secondary-btn" style={{ flex: 1 }} onClick={() => setStage('lobby')}>
             Change Topic
           </button>
           <button type="button" className="primary-btn" style={{ flex: 1 }} onClick={startQuiz}>
             <RotateCcw size={16} /> Retry
           </button>
+        </div>
+
+        <div style={{ textAlign: 'left' }}>
+          <h3 className="section-title" style={{ marginBottom: 8 }}>Answer Review</h3>
+          {answers.map(({ question, selectedIndex }, idx) => {
+            const isRight = selectedIndex === question.correctIndex;
+            return (
+              <div key={question.id} className="checklist-item" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+                <strong style={{ fontSize: '0.85rem' }}>
+                  {idx + 1}. {question.question}
+                </strong>
+                <span style={{ fontSize: '0.78rem', color: isRight ? 'var(--md-success)' : 'var(--md-danger)', fontWeight: 700 }}>
+                  {isRight ? 'Correct: ' : 'Your answer: '}
+                  {question.options[selectedIndex]}
+                </span>
+                {!isRight && (
+                  <span style={{ fontSize: '0.78rem', color: 'var(--md-success)', fontWeight: 600 }}>
+                    Correct answer: {question.options[question.correctIndex]}
+                  </span>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     );
